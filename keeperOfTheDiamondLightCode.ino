@@ -38,6 +38,8 @@ bool *locks[] = {
 bool alone = true;
 uint8_t stripSpacing = 4;
 
+
+//======== NETWORKING =========
 //#define NO_RELAYER
 bool noRelayer = true;
 //  #include "server.h"
@@ -46,7 +48,9 @@ bool noRelayer = true;
 //#include "meshNode.h"
 // #include "meshBridge.h"
 // #include "theBridge.h"
+//======== END NETWORKING =========
 
+//======== INSTALLATIONS =========
 //#include "undertow.h"
 
 //AfrikaBurn
@@ -71,6 +75,16 @@ bool noRelayer = true;
 //#include "antares_v4_c.h"
 //#include "theBase_b.h"
 //#include "antares_octa.h"
+
+//Five Elements Orrery
+#include "orrerySwing.h"
+//#include "outerLegs.h"
+//#include "innerLegs.h"
+// #include "air.h"
+// #include "water.h"
+//#include "earth.h"
+//#include "fire.h"
+//#include "metal.h"
 
 // Mardi Gras
 //#include "esp8266Test.h"
@@ -102,6 +116,12 @@ bool noRelayer = true;
 // #include "mg_doof_stick_9.h"
 // #include "mg_doof_stick_10.h"
 
+//Light paintings
+//#include "lightPainting1.h"
+//#include "lightPainting2.h"
+//#include "lightPainting3.h"
+//#include "lightPainting4.h"
+//#include "lightPainting5.h"
 
 //#include "drumRoof.h"
 //#include "thePyramid.h"
@@ -114,28 +134,12 @@ bool noRelayer = true;
 //#include "tetrahedron.h"
 // #include "theDome.h"
 
-//Five Elements Orrery
-#include "orrerySwing.h"
-//#include "outerLegs.h"
-//#include "innerLegs.h"
-// #include "air.h"
-// #include "water.h"
-//#include "earth.h"
-//#include "fire.h"
-//#include "metal.h"
-
 // Lyrelight
 //#include "lyrelightRoof.h"
-
 
 //#include "lamp1.h"
 //#include "serverOfTheDiamondLightNetwork.h"
 // #include "hotJam.h"
-//#include "lightPainting1.h"
-//#include "lightPainting2.h"
-//#include "lightPainting3.h"
-//#include "lightPainting4.h"
-//#include "lightPainting5.h"
 // #include "miniPyramid.h"
 // #include "piCostume.h"
 //#include "hexBase.h"
