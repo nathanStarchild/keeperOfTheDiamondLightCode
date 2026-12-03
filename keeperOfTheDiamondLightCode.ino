@@ -42,15 +42,17 @@ uint8_t stripSpacing = 4;
 bool noRelayer = true;
 //  #include "server.h"
 //#include "relayer.h"
-// #include "client.h"
-#include "meshNode.h"
+ #include "client.h"
+//#include "meshNode.h"
 // #include "meshBridge.h"
 // #include "theBridge.h"
+
+//#include "undertow.h"
 
 //AfrikaBurn
 //#include "costumeString.h"
 // #include "moonBeam.h"
-#include "bikeLights.h"
+//#include "bikeLights.h"
 
 //Antarean Pyramid
 // #include "antares_v4.h"
@@ -113,6 +115,7 @@ bool noRelayer = true;
 // #include "theDome.h"
 
 //Five Elements Orrery
+#include "orrerySwing.h"
 //#include "outerLegs.h"
 //#include "innerLegs.h"
 // #include "air.h"
@@ -245,12 +248,12 @@ void setup() {
 
 void loop(){
     if ( frameTimer.isItTime()) {
-      // if (fpsTimer.isItTime()) {
-      //   Serial.print("frame time:");
-      //   Serial.print(frameTimer.elapsed());
-      //   Serial.println();
-      //   fpsTimer.resetTimer();
-      // }
+      if (fpsTimer.isItTime()) {
+        Serial.print("frame time:");
+        Serial.print(frameTimer.elapsed());
+        Serial.println();
+        fpsTimer.resetTimer();
+      }
       frameTimer.resetTimer();
 //    if ( true ) {
 //        glitchPixel(LEDS_OUTPUT1 + 72);
@@ -1149,7 +1152,11 @@ void updatePatterns() { //render the next LED state in the buffer using the curr
   }
 
   if (mainState.noise.enabled) {
-    noisePattern();
+    #ifdef TWODEE
+      noise2DPattern();
+    #else
+      noisePattern();
+    #endif
   }
 
   if (mainState.noise2D.enabled) {
@@ -1275,7 +1282,11 @@ void updatePatterns() { //render the next LED state in the buffer using the curr
   // }
 
   if (mainState.noiseFade.enabled) {
-    noiseFade();
+    #ifdef TWODEE
+      noiseFade2D();
+    #else
+      noiseFade();
+    #endif
   }
 
   if (mainState.theVoid.enabled) {
@@ -2019,10 +2030,9 @@ void noisePattern() {
 }
 
 void noise2DPattern() {
-  int spacing = 4;
   for (int i=0; i<nStrips; i++) {
     for (int j=0; j<stripLength; j++) {
-      uint8_t val = inoise8(i*stripSpacing*mainState.noise2D.plength, j*mainState.noise2D.plength, mainState.patternStep * mainState.noise2D.pspeed);
+      uint8_t val = inoise8(i*stripSpacing*mainState.noise.plength, j*mainState.noise.plength, mainState.patternStep * mainState.noise.pspeed);
 
       int vm = map(val, 0, 255, -80, 255+80);
       uint8_t pv = (uint8_t)min(255, max(vm, 0));
@@ -2040,6 +2050,20 @@ void noiseFade() {
     uint8_t pv = (uint8_t)min(255, max(vm, 0));
     if (pv < 245){
       leds[i] %= pv;
+    }
+  }
+}
+
+void noiseFade2D() {
+  for (int i=0; i<nStrips; i++) {
+    for (int j=0; j<stripLength; j++) {
+  //    uint8_t val = (uint8_t) max((int8_t) 0, (int8_t) (1.2*inoise8(i*mainState.noiseFade.plength*2, mainState.patternStep * mainState.noiseFade.pspeed)-20));
+      uint8_t val = inoise8(i*stripSpacing*mainState.noiseFade.plength, j*mainState.noise.plength, mainState.patternStep * mainState.noiseFade.pspeed);
+      int vm = map(val, 0, 255, -190, 300);
+      uint8_t pv = (uint8_t)min(255, max(vm, 0));
+      if (pv < 245){
+        leds[nX(i, j)] %= pv;
+      }
     }
   }
 }

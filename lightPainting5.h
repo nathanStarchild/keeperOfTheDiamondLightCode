@@ -1,3 +1,7 @@
+
+#define ROLE "pyramid" //hack
+#define TWODEE true
+
 #include "pinDefinitions.h"
 
 const uint16_t stripLength = 55;
